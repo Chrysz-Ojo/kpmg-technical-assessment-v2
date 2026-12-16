@@ -1,6 +1,11 @@
 import { Router } from 'express';
+import * as taskController from './controllers/taskController.js';
+import { requireAuth } from './middleware/auth.js';
+
 export const tasksRouter = Router();
 
-// TODO (Junior): Implement GET /, GET /:id, POST /, PUT /:id, DELETE /:id.
-// TODO (Senior): Implement filtering/pagination and authorization; use database-backed data.
-// Use parameterized queries with pool from ./db.js.
+tasksRouter.get('/', taskController.getTasks);
+tasksRouter.get('/:id', taskController.getTaskById);
+tasksRouter.post('/', requireAuth, taskController.createTask);
+tasksRouter.put('/:id', requireAuth, taskController.updateTask);
+tasksRouter.delete('/:id', requireAuth, taskController.deleteTask);
