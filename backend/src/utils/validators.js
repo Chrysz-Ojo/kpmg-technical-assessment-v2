@@ -9,8 +9,6 @@ function isPositiveInteger(value) {
   return Number.isInteger(value) && value > 0;
 }
 
-// Validates the body of POST /api/tasks. Returns an array of error messages
-// (empty when valid). `partial` allows PUT to reuse this for a sparse update.
 export function validateTaskInput(body, { partial = false } = {}) {
   const errors = [];
 
@@ -51,9 +49,6 @@ export function validateTaskInput(body, { partial = false } = {}) {
   return errors;
 }
 
-// Validates/normalizes page & limit query params for GET /api/tasks.
-// Invalid values are reported as errors rather than silently defaulted, so
-// the API can return a clean 400 for a bad page/limit.
 export function parsePagination(query) {
   const errors = [];
   let page = query.page !== undefined ? Number(query.page) : 1;

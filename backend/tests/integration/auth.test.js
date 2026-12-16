@@ -24,6 +24,7 @@ test('POST /api/auth/login', async (t) => {
     assert.equal(res.body.user.email, 'ada@example.com');
     assert.equal(res.body.user.fullName, 'Ada Lovelace');
     assert.equal(res.body.user.passwordHash, undefined);
+  
   });
 
   await t.test('rejects an incorrect password with 401', async () => {

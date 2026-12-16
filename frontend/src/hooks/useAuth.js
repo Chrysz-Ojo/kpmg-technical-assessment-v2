@@ -25,10 +25,7 @@ export function useAuth() {
       setAuth(result);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(result));
-      } catch {
-        // localStorage can be unavailable (private mode, etc.); auth still
-        // works for the current session, it just won't survive a refresh.
-      }
+      } catch {}
       return result;
     } catch (err) {
       setError(err.message);
@@ -42,9 +39,7 @@ export function useAuth() {
     setAuth(null);
     try {
       localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // ignore
-    }
+    } catch {}
   }, []);
 
   return {

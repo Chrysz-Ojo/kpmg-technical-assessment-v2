@@ -1,7 +1,5 @@
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001';
 
-// Thin fetch wrapper: builds the URL, attaches the JWT when present, and
-// normalizes errors into a single shape the UI can render consistently.
 async function request(path, { method = 'GET', token, body, query } = {}) {
   const url = new URL(path, BASE_URL);
   if (query) {
@@ -33,9 +31,7 @@ async function request(path, { method = 'GET', token, body, query } = {}) {
   let payload = null;
   try {
     payload = await response.json();
-  } catch {
-    // No/invalid JSON body — fall through to status-based handling below.
-  }
+  } catch {}
 
   if (!response.ok) {
     throw new Error((payload && payload.error) || `Request failed with status ${response.status}`);

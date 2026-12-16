@@ -1,12 +1,3 @@
-// S1. Advanced JavaScript
-//
-// Groups tasks by assignedTo and returns, per user:
-//   { totalTasks, completedTasks, totalEstimatedHours }
-//
-// Rules:
-//   - Does not mutate the input array or its task objects.
-//   - Tasks with a missing/null assignedTo are skipped (nothing to attribute them to).
-//   - estimatedHours that is missing, non-numeric, NaN, or negative is treated as 0.
 export function summarizeTasksByUser(tasks) {
   if (!Array.isArray(tasks)) {
     return {};

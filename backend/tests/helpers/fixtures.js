@@ -7,7 +7,7 @@ export async function resetDatabase() {
 }
 
 export async function createUser({ fullName, email, password }) {
-  const passwordHash = await bcrypt.hash(password, 4); // low cost factor: tests only, never for prod seed data
+  const passwordHash = await bcrypt.hash(password, 4);
   const { rows } = await pool.query(
     `INSERT INTO Users (fullname, email, passwordhash)
      VALUES ($1, $2, $3)

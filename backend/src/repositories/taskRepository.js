@@ -10,6 +10,7 @@ const TASK_COLUMNS = `
   createdby AS "createdBy",
   createdat AS "createdAt",
   updatedat AS "updatedAt"
+
 `;
 
 export async function findAll({ status, page, limit }) {
@@ -24,7 +25,6 @@ export async function findAll({ status, page, limit }) {
   const whereClause = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
   const offset = (page - 1) * limit;
 
-  // Deterministic ordering: newest first, TaskID as a tie-breaker.
   params.push(limit, offset);
   const dataQuery = `
     SELECT ${TASK_COLUMNS}
@@ -63,12 +63,10 @@ export async function create({ title, description, status, priority, assignedTo,
      RETURNING ${TASK_COLUMNS}`,
     [title, description || null, status, priority, assignedTo || null, createdBy]
   );
+  
   return rows[0];
 }
 
-// Updates whichever fields are present in `fields`. If `fields.status` is
-// present and differs from the task's current status, the update and the
-// resulting audit row are written atomically in one transaction.
 export async function updateWithOptionalAudit(id, fields, changedBy) {
   const client = await pool.connect();
   try {

@@ -1,3 +1,4 @@
+import React from 'react';
 import { useAuth } from './hooks/useAuth.js';
 import { useTasks } from './hooks/useTasks.js';
 import LoginForm from './components/LoginForm.jsx';
@@ -5,6 +6,17 @@ import TaskForm from './components/TaskForm.jsx';
 import TaskList from './components/TaskList.jsx';
 import StatusFilter from './components/StatusFilter.jsx';
 import Pagination from './components/Pagination.jsx';
+
+function initialsFor(name) {
+  if (!name) return '?';
+  return name
+    .split(' ')
+    .map((part) => part[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+}
 
 export default function App() {
   const { token, user, isAuthenticated, login, logout, loginError, isLoggingIn } = useAuth();
@@ -24,45 +36,57 @@ export default function App() {
   } = useTasks(token);
 
   return (
-    <div className="app">
-      <header>
-        <h1>Task Management Assessment</h1>
-        {isAuthenticated && (
-          <div className="session-info">
-            <span>
-              Signed in as <strong>{user.fullName}</strong> (user #{user.id})
-            </span>
-            <button type="button" onClick={logout}>
-              Sign out
-            </button>
+    <div className="app-shell">
+      <header className="topbar">
+        <div className="topbar-inner">
+          <div className="brand">
+            <span className="brand-mark">TM</span>
+            <span>Task Management</span>
           </div>
-        )}
+
+          {isAuthenticated ? (
+            <div className="session-chip">
+              <span className="avatar">{initialsFor(user.fullName)}</span>
+              <div className="session-meta">
+                <strong>{user.fullName}</strong>
+                <span className="hint">user #{user.id}</span>
+              </div>
+              <button type="button" className="ghost" onClick={logout}>
+                Sign out
+              </button>
+            </div>
+          ) : (
+            <span className="hint">Not signed in</span>
+          )}
+        </div>
       </header>
 
-      {!isAuthenticated && <LoginForm onLogin={login} error={loginError} isLoading={isLoggingIn} />}
+      <main className="layout">
+        <section className="content">
+          <div className="toolbar card">
+            <StatusFilter value={statusFilter} onChange={setStatusFilter} />
+            <span className="total-chip">{pagination.total} task{pagination.total === 1 ? '' : 's'}</span>
+          </div>
 
-      <main>
-        <section className="toolbar">
-          <StatusFilter value={statusFilter} onChange={setStatusFilter} />
-          <span className="hint">{pagination.total} task(s) total</span>
+          <TaskList
+            tasks={tasks}
+            isLoading={isLoading}
+            error={error}
+            onStatusChange={updateStatus}
+            onDelete={(id) => deleteTask(id).catch(() => {})}
+            readOnly={!isAuthenticated}
+          />
+
+          <Pagination page={page} totalPages={totalPages} onChange={setPage} />
         </section>
 
-        <TaskList
-          tasks={tasks}
-          isLoading={isLoading}
-          error={error}
-          onStatusChange={updateStatus}
-          onDelete={(id) => deleteTask(id).catch(() => {})}
-          readOnly={!isAuthenticated}
-        />
-
-        <Pagination page={page} totalPages={totalPages} onChange={setPage} />
-
-        {isAuthenticated ? (
-          <TaskForm onCreate={createTask} />
-        ) : (
-          <p className="hint">Sign in to create tasks or change their status.</p>
-        )}
+        <aside className="sidebar">
+          {isAuthenticated ? (
+            <TaskForm onCreate={createTask} />
+          ) : (
+            <LoginForm onLogin={login} error={loginError} isLoading={isLoggingIn} />
+          )}
+        </aside>
       </main>
     </div>
   );

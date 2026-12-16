@@ -7,8 +7,6 @@ const PUBLIC_USER_COLUMNS = `
   createdat AS "createdAt"
 `;
 
-// Includes passwordhash — only ever used internally by authService during
-// login. Never pass this row shape back out over the API.
 export async function findByEmailWithPassword(email) {
   const { rows } = await pool.query(
     `SELECT userid AS "id", fullname AS "fullName", email, passwordhash AS "passwordHash"

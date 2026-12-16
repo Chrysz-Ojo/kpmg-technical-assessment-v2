@@ -1,10 +1,3 @@
--- Senior-track schema (extends the Junior baseline in 00_seed.sql with
--- Users, a fuller Tasks table, and TaskAudit — see README "Database").
---
--- Run with:
---   psql "$DATABASE_URL" -f sql/01_schema.sql
--- or: npm --prefix backend run db:migrate
-
 DROP TABLE IF EXISTS TaskAudit;
 DROP TABLE IF EXISTS Tasks;
 DROP TABLE IF EXISTS Users;
@@ -32,8 +25,6 @@ CREATE TABLE Tasks (
     UpdatedAt     TIMESTAMPTZ   NOT NULL DEFAULT NOW()
 );
 
--- Composite index to support the common "tasks assigned to a user, filtered
--- by status" access pattern used by GET /api/tasks and GET /api/users/:id/tasks.
 CREATE INDEX idx_tasks_assignedto_status ON Tasks (AssignedTo, Status);
 
 CREATE TABLE TaskAudit (

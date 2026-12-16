@@ -3,9 +3,6 @@ import * as taskRepository from '../repositories/taskRepository.js';
 import * as userRepository from '../repositories/userRepository.js';
 import { validateTaskInput, parsePagination } from '../utils/validators.js';
 
-// Authorization rule (documented in README "Authorization rule"):
-// a user may modify or delete a task only if they created it OR are
-// currently assigned to it. Admin/role-based overrides are out of scope.
 function assertCanModify(task, user) {
   if (task.createdBy !== user.id && task.assignedTo !== user.id) {
     throw ApiError.forbidden('You may only modify tasks you created or are assigned to.');

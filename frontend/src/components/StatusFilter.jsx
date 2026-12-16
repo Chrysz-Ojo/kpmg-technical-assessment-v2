@@ -1,3 +1,5 @@
+import React from 'react';
+
 const OPTIONS = [
   { value: '', label: 'All statuses' },
   { value: 'pending', label: 'Pending' },

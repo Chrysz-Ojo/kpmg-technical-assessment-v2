@@ -1,48 +1,11 @@
 # Full-Stack Developer Assessment — Track B (Senior) Submission
 
-This repository started as the supplied assessment scaffolding (`backend/`,
-`frontend/`, `sql/00_seed.sql`, TODOs in `backend/src/tasks.js` and
+This repository started as the supplied assessment scaffolding (`backend and 
+frontend, `sql/00_seed.sql and
 `frontend/src/App.jsx`). This README documents the completed Senior track
-(S1–S6) built on top of that scaffolding, keeping its existing tooling
+ built on top of that scaffolding, keeping its existing tooling
 choices (ES modules, Node's built-in test runner, port 3001, the
 `task_assessment` database name).
-
-## Architecture
-
-```
-.
-├── sql/
-│   ├── 00_seed.sql       # original Junior-track baseline (untouched)
-│   ├── 01_schema.sql     # Senior schema: Users, Tasks, TaskAudit (S3)
-│   ├── 02_seed.sql       # 10 users / 18 tasks / audit history
-│   └── 03_queries.sql    # the required S3 reference queries
-├── backend/
-│   ├── src/
-│   │   ├── db.js                # pg Pool; loads .env or .env.test by NODE_ENV
-│   │   ├── server.js             # mounts /api/auth, /api/tasks, /api/users
-│   │   ├── tasks.js               # tasks router (kept at this path/name —
-│   │   │                            it's what server.js already imported)
-│   │   ├── routes/                # auth.js, users.js
-│   │   ├── controllers/           # thin HTTP layer
-│   │   ├── services/              # business rules + authorization
-│   │   ├── repositories/          # all SQL, parameterized queries only
-│   │   ├── middleware/            # requireAuth (JWT), errorHandler
-│   │   ├── utils/                 # validators, summarizeTasksByUser (S1)
-│   │   └── examples/taskByIdFix.js   # S5 "find & fix" exercise, annotated
-│   ├── scripts/
-│   │   ├── runSql.js              # runs a .sql file against DATABASE_URL
-│   │   ├── testSetup.js           # creates/migrates the test DB (pretest)
-│   │   └── runTests.js            # runs each *.test.js file sequentially
-│   └── tests/
-│       ├── unit/                   # summarizeTasksByUser, validators
-│       ├── integration/            # supertest + a real Postgres test DB
-│       └── smoke.test.js           # original starter smoke test, kept
-└── frontend/
-    └── src/
-        ├── api/client.js           # fetch wrapper (adds JWT, normalizes errors)
-        ├── hooks/                   # useAuth, useTasks
-        └── components/              # LoginForm, TaskForm, TaskList, StatusFilter, Pagination
-```
 
 Layering follows routes → controllers → services → repositories (S2):
 controllers only parse the request and shape the response; authorization
@@ -58,7 +21,7 @@ Prerequisites: Node.js 18+ (tested on 18.17.1; the original README asks for
 cd backend
 npm install
 cp .env.example .env            # defaults to postgres://postgres:postgres@localhost:5432/task_assessment
-createdb task_assessment        # or the equivalent in your Postgres client
+createdb task_assessment       
 npm run db:setup                # runs 01_schema.sql then 02_seed.sql
 npm run dev                     # API on http://localhost:3001
 
@@ -73,7 +36,7 @@ npm run dev                     # UI on http://localhost:5173 (reads VITE_API_BA
 All 10 seeded users share the password `Password123!`:
 
 | Email | Full name |
-|---|---|
+
 | alice@kpmg-demo.com | Alice Johnson |
 | bob@kpmg-demo.com | Bob Martinez |
 | carol@kpmg-demo.com | Carol Singh |
@@ -95,7 +58,7 @@ zero" query also has something to demonstrate.
 
 ```bash
 cd backend
-cp .env.test.example .env.test   # only needs an admin-capable local connection
+cp .env.test.example .env.test
 npm test
 ```
 
@@ -107,10 +70,9 @@ and the integration suites truncate/reseed a *shared* test database between
 cases — running test files concurrently would race. **Verified locally:
 39/39 tests passing** across 6 files (2 unit, 2 integration, 1 smoke).
 
-Integration tests run against a **real PostgreSQL database**, not mocks.
+Integration tests run against a **real PostgreSQL database**.
 
 ## API endpoints
-
 | Method | Path | Auth | Notes |
 |---|---|---|---|
 | POST | `/api/auth/login` | — | `{ email, password }` → `{ token, user }` |
@@ -181,6 +143,3 @@ JavaScript (Node 18, ES modules), Express, PostgreSQL via `pg`
 `backend/src/examples/taskByIdFix.js`), `jsonwebtoken` + `bcryptjs` for
 auth, Node's built-in test runner (`node --test`) + Supertest, React 18
 (Vite) with functional components and hooks.
-
----
-🤖 Portions of this submission were generated with [Claude Code](https://claude.com/claude-code).

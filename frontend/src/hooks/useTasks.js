@@ -38,8 +38,6 @@ export function useTasks(token) {
     [token, fetchTasks]
   );
 
-  // Bonus: optimistic status update — the row updates immediately, and is
-  // rolled back to its previous value if the API call fails.
   const updateStatus = useCallback(
     async (taskId, newStatus) => {
       const previous = tasks;

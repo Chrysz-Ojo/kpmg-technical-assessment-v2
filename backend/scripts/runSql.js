@@ -1,8 +1,4 @@
 #!/usr/bin/env node
-// Runs a .sql file against DATABASE_URL (or PG* vars) using the simple
-// query protocol, so plain multi-statement .sql scripts work unmodified.
-//
-// Usage: node scripts/runSql.js ../sql/01_schema.sql
 import fs from 'node:fs';
 import path from 'node:path';
 import dotenv from 'dotenv';
@@ -17,8 +13,6 @@ async function main() {
     process.exit(1);
   }
 
-  // Resolved relative to the process cwd (backend/), matching how the
-  // package.json scripts invoke this: `node scripts/runSql.js ../sql/x.sql`.
   const filePath = path.resolve(process.cwd(), relativePath);
   const sql = fs.readFileSync(filePath, 'utf8');
 

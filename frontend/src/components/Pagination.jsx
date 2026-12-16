@@ -1,3 +1,5 @@
+import React from 'react';
+
 export default function Pagination({ page, totalPages, onChange }) {
   return (
     <div className="pagination">

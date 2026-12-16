@@ -1,9 +1,4 @@
 #!/usr/bin/env node
-// Runs once before `node --test`: makes sure the test database exists and
-// has a fresh schema applied, so the integration tests run against a real
-// PostgreSQL instance rather than mocks. Invoked by `npm test` (see
-// package.json), not by the test files themselves, to avoid every test file
-// racing to CREATE DATABASE in parallel.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,8 +20,6 @@ async function main() {
   try {
     const { rows } = await adminClient.query('SELECT 1 FROM pg_database WHERE datname = $1', [targetDb]);
     if (rows.length === 0) {
-      // Database names cannot be parameterized; targetDb comes from local
-      // env config, not user input, so a direct identifier is acceptable here.
       await adminClient.query(`CREATE DATABASE "${targetDb}"`);
     }
   } finally {
