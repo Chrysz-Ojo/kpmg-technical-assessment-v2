@@ -13,6 +13,7 @@ and validation live in `services/`; all SQL lives in `repositories/`.
 
 ## Setup
 
+
 Prerequisites: Node.js 18+ (tested on 18.17.1; the original README asks for
 20+, both work here), PostgreSQL.
 
